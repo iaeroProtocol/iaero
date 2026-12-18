@@ -1,11 +1,11 @@
 # Aero Stake (veNFT) Management
 
-> **Updated November 2026.** On Aero, the old veAERO NFTs are replaced by **Aero stakes**: NFTs on Aero's VotingEscrow (`0xBF7977E1521e9a3032bf7243Ee4712f311f13915`). This page describes how iAERO manages its Aero stakes today. The PermalockVault V5 approach (re-locking every few months and merging NFTs on Aerodrome) is retired: see the [Legacy](#legacy-venft-management-in-permalockvault-v5) section at the end.
+> **Updated December 2026.** On Aero, the old veAERO NFTs are replaced by **Aero stakes**: NFTs on Aero's VotingEscrow (`0xBF7977E1521e9a3032bf7243Ee4712f311f13915`). This page describes how iAERO manages its Aero stakes today. The PermalockVault V5 approach (re-locking every few months and merging NFTs on Aerodrome) is retired: see the [Legacy](#legacy-venft-management-in-permalockvault-v5) section at the end.
 
 ## The Main Stake: #1584
 
 - **What it is:** iAERO's main Aero stake, token ID **1584** on Aero's VotingEscrow.
-- **Size:** 4,853,405.56 AERO as of 11 November 2026.
+- **Size:** 4,853,405.56 AERO (plus 12 user-deposited permanent stakes held in the vault, bringing total vault AERO to **4,869,807.83 AERO** as of 18 December 2026).
 - **Lock:** permanent. A permanent stake keeps its full voting power and never needs re-locking, so there is no rebase or re-lock routine.
 - **Where it is held:** in the **AeroStakeVault** (`0xA21cA21973681bB68A42B8387E86cA7c144D2de2`) since 5 November 2026.
 - **History:** created on 22 October 2026 by converting iAERO's veAERO from PermalockVault V5 1:1 into a permanent Aero stake. It was held by the protocol Safe until it moved into the vault.
@@ -34,7 +34,7 @@ The vault also has a delayed recovery path for a lost Safe: see [Recovery path](
 
 ## Voting Across Chains
 
-Aero lets one stake split its votes across several chains. The AeroStakeVault lets iAERO's stakes vote on Base, Ethereum, Optimism, Arbitrum, Robinhood and Ink. Votes on other chains are sent from Base as cross-chain messages, and the rewards earned there are claimed on that chain. See [Voting Strategy](voting-strategy.md) and [Rewards Harvesting](../getting-started/convert-or-compound.md).
+Aero lets one stake split its votes across several chains. The AeroStakeVault lets iAERO's stakes vote on **Base, Ethereum, Optimism, Arbitrum, Robinhood, Ink and Elysium**. Votes on other chains are sent from Base as cross-chain messages, and the rewards earned there are claimed on that chain. See [Voting Strategy](voting-strategy.md) and [Rewards Harvesting](../getting-started/convert-or-compound.md).
 
 ## Benefits vs Holding a Stake Yourself
 

@@ -1,4 +1,6 @@
-# System Wiring Post Deployment
+# System Wiring Post Deployment (Legacy Aerodrome Era)
+
+> **Legacy reference.** This checklist documents the original Aerodrome-era deployment (`PermalockVault V5`, `VotingManagerOptimised`, and `EpochStakingDistributor`), which were retired after the 22 October 2026 Aero migration and November 2026 USDC staking cutover. For the current live Aero contracts and architecture, see [Smart Contracts Overview](contracts-overview.md) and [Contract Addresses](../technical-documentation/contract-addresses.md).
 
 **One‑time wiring checklist**
 

@@ -1,6 +1,6 @@
 # Voting Strategy: Maximizing Protocol Returns
 
-> **Updated November 2026.** Since 5 November 2026, iAERO's main stake #1584 is held by the AeroStakeVault and voted by an automated keeper on Aero, across several chains. The previous system, the VotingManager voting PermalockVault V5's veNFT on Aerodrome, is retired: see [Legacy](#legacy-the-votingmanager-on-aerodrome) at the end.
+> **Updated December 2026.** Since 5 November 2026, iAERO's main stake #1584 is held by the AeroStakeVault and voted by an automated keeper on Aero, across seven chains. The previous system, the VotingManager voting PermalockVault V5's veNFT on Aerodrome, is retired: see [Legacy](#legacy-the-votingmanager-on-aerodrome) at the end.
 
 ## Overview
 
@@ -8,12 +8,12 @@ iAERO's votes decide which Aero pools its stake supports. Voters earn the tradin
 
 ## What Is Voted
 
-- **#1584**, iAERO's permanent Aero stake: 4,853,405.56 AERO as of 11 November 2026.
-- It is held by the **AeroStakeVault** (`0xA21cA21973681bB68A42B8387E86cA7c144D2de2`) on Base.
+- **#1584**, iAERO's main permanent Aero stake: 4,853,405.56 AERO (alongside 12 user-deposited permanent stakes in the vault, bringing total vault AERO to **4,869,807.83 AERO** as of 18 December 2026).
+- Held by the **AeroStakeVault** (`0xA21cA21973681bB68A42B8387E86cA7c144D2de2`) on Base.
 
 ## Where It Can Vote
 
-Aero lets one stake split its votes across several chains. The vault lets the keeper vote on the chains where iAERO's reward payout is set up. As of 11 November 2026 these are:
+Aero lets one stake split its votes across several chains. The vault lets the keeper vote on the chains where iAERO's reward payout is set up. As of 18 December 2026 these are **seven chains**:
 
 | Chain | Chain ID | Rewards are claimed to |
 |---|---|---|
@@ -23,27 +23,28 @@ Aero lets one stake split its votes across several chains. The vault lets the ke
 | Arbitrum | 42161 | AeroLeafRewardVault (same address) |
 | Robinhood | 4663 | AeroLeafRewardVault (same address) |
 | Ink | 57073 | AeroLeafRewardVault (same address) |
+| Elysium | 99901 | AeroLeafRewardVault (same address) |
 
-Optimism and Ink were added on 11 November 2026; the other four have been allowed since #1584 moved into the vault on 5 November 2026. The protocol Safe decides which chains are allowed.
+Base, Ethereum, Arbitrum and Robinhood have been allowed since #1584 moved into the vault on 5 November 2026; Optimism and Ink were added on 11 November 2026; **Elysium** was added on 1 December 2026. The protocol Safe decides which chains are allowed.
 
 ## How the Votes Are Chosen
 
-1. **Forecast.** For every pool on every allowed chain, the keeper estimates the fees and incentives a vote is likely to earn, taking account of the votes already there.
-2. **Optimise.** It works out the split of #1584 across chains and pools that is expected to earn the most.
+1. **Forecast.** For every pool on every allowed chain, the keeper estimates the fees and incentives a vote is likely to earn, taking account of the votes already there and cross-chain messaging costs.
+2. **Optimise.** It works out the split of #1584 across chains and pools that is expected to deliver the strongest risk-adjusted net return, and only re-votes when the expected improvement clears its cost and downside-risk thresholds (avoiding unnecessary churn when existing votes are already near-optimal).
 3. **Check.** It simulates the exact transaction before sending it. If anything is unclear, it does nothing: the existing votes stay in place and keep earning.
 4. **Send.** It sends the votes through the AeroStakeVault, which checks them against the on-chain limits.
 
 ### How often
 
-Aero lets a stake change its votes on a chain once per cooldown. On Base the cooldown is currently 169,200 seconds (47 hours). The keeper re-plans when each cooldown ends.
+Aero lets a stake change its votes on a chain once per cooldown. On Base the cooldown is currently 169,200 seconds (47 hours). The keeper re-plans when cooldowns open and re-votes when an allocation clears the improvement rule.
 
 ## On-Chain Limits
 
-The AeroStakeVault enforces limits that the protocol Safe sets and can change. The keeper cannot raise them or move the stake. On Base, rewards can only be claimed to the AeroRewardForwarder v2, which passes them to the RewardsHarvester. On Ethereum, Optimism, Arbitrum, Robinhood and Ink, rewards collect in iAERO's leaf reward vault, which is managed by the iAERO team, before they are sold and bridged to Base. The vault also has a delayed recovery path for a lost Safe: see [Recovery path](vault-system.md#recovery-path).
+The AeroStakeVault enforces limits that the protocol Safe sets and can change. The keeper cannot raise them or move the stake. On Base, rewards can only be claimed to the AeroRewardForwarder v2, which passes them to the RewardsHarvester. On Ethereum, Optimism, Arbitrum, Robinhood, Ink and Elysium, rewards collect in iAERO's leaf reward vault, which is managed by the iAERO team, before they are sold and bridged to Base. The vault also has a delayed recovery path for a lost Safe: see [Recovery path](vault-system.md#recovery-path).
 
-| Limit | Setting on 11 November 2026 |
+| Limit | Setting on 18 December 2026 |
 |---|---|
-| Allowed chains | The six chains above |
+| Allowed chains | The seven chains above |
 | Share of the stake on each chain | 0% to 100% |
 | Cap per pool | None (100%) |
 | Base pools | Must be live (activated gauge, non-zero emission cap) |
@@ -51,7 +52,7 @@ The AeroStakeVault enforces limits that the protocol Safe sets and can change. T
 
 ## Where the Rewards Go
 
-The rewards are collected every week and split: 80% to stakers in USDC, 10% to the TreasuryDistributor (for LIQ stakers and the treasury), 10% to the peg reserve. See [Rewards Harvesting](../getting-started/convert-or-compound.md).
+The rewards are collected every week and split: 80% to iAERO stakers in USDC, 10% to the LIQ Treasury Router (80% to LIQ stakers in USDC, 20% to the treasury), and 10% to the peg reserve. See [Rewards Harvesting](../getting-started/convert-or-compound.md).
 
 ## Verification
 

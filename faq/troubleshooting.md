@@ -29,6 +29,27 @@ New stakes can be paused by the protocol. Withdrawing, claiming USDC, redeeming 
 
 Redeeming returns xiAERO straight away and reserves your share of uncompounded USDC. Press **Claim exit USDC** to receive it. If part of it has not yet reached the vault, the claim pays what is there and keeps the rest reserved for you.
 
+## LIQ Staking (USDC and Legacy)
+
+### My LIQ is locked when I try to withdraw
+
+Active LIQ staking (`LIQStakingUSDC`, `0xb72e2d351ad60b97542227ccf58cf9846d1866d1`) enforces a **7-day lock** on your staked LIQ position, and every new LIQ deposit resets the 7-day unlock timestamp for the whole position. You can still **claim earned USDC at any time while your LIQ is locked**, and claiming does not extend your lock.
+
+### I can't find my older LIQ stake or original reward tokens
+
+The previous LIQ staking contract (`0xb81efc6be6622Bf4086566210a6aD134cd0CDdA4`) stopped receiving new rewards on 12 November 2026. Open [app.iaero.finance/legacy](https://app.iaero.finance/legacy) → **Open legacy LIQ** to view your old balance and original reward tokens. **Check and claim any retired-token rewards before changing or fully withdrawing that old LIQ stake.**
+
+## Direct App Links
+
+You can jump directly to any section of the app:
+- **Stake & claim (xiAERO / aXiAERO):** [app.iaero.finance/overview](https://app.iaero.finance/overview)
+- **LIQ USDC staking:** [app.iaero.finance/liq](https://app.iaero.finance/liq)
+- **Deposit AERO / Aero stake NFTs:** [app.iaero.finance/deposit](https://app.iaero.finance/deposit)
+- **Get iAERO (Rift cross-chain / swap):** [app.iaero.finance/get](https://app.iaero.finance/get)
+- **Portfolio:** [app.iaero.finance/portfolio](https://app.iaero.finance/portfolio)
+- **Legacy staking & rewards:** [app.iaero.finance/legacy](https://app.iaero.finance/legacy)
+- **Multi-chain Token Sweeper:** [sweeper.iaero.finance](https://sweeper.iaero.finance)
+
 ## Previous staking (stiAERO) and the Auto-USDC Vault
 
 ### My old stake or old rewards are not on the staking page

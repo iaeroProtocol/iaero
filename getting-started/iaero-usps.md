@@ -1,6 +1,6 @@
 # iAERO Protocol - Unique Selling Propositions
 
-> **Updated November 2026.** iAERO staking now uses [xiAERO](what-is-xiaero.md), which pays stakers in USDC automatically, and [aXiAERO](what-is-axiaero.md), which compounds. stiAERO is legacy: it receives no new rewards after the 5 November 2026 harvest, and borrowing against staked iAERO is not available today. Where this page mentions one-click claiming, it describes the previous staking system. Figures are as of the dates shown.
+> **Updated December 2026.** Aero replaced Aerodrome on Base on 22 October 2026, and iAERO now votes across seven Aero chains (Base, Ethereum, Optimism, Arbitrum, Robinhood, Ink and Elysium). Both iAERO staking ([xiAERO](what-is-xiaero.md) / [aXiAERO](what-is-axiaero.md)) and [LIQ staking](what-is-liq.md) (`LIQStakingUSDC`) pay rewards automatically in **USDC**. Legacy stiAERO receives no new rewards after the 5 November 2026 harvest, and borrowing against staked iAERO is not available today. The performance snapshot below is historical (November 2025, Aerodrome era); see [app.iaero.finance](https://app.iaero.finance) for live metrics.
 
 ## Core Tagline
 **"The veAERO Position That Pays You When Others Exit"**

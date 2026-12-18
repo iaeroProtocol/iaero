@@ -87,9 +87,9 @@ Your USDC = (your xiAERO ÷ all xiAERO) × USDC streamed while you hold it.
 
 Each funding is streamed over 3 days. If you stake halfway through a stream, you earn only from the second half.
 
-### APR
+### APY and APR
 
-APR = (USDC streamed over a year ÷ value of all staked iAERO) × 100. It changes from week to week with the rewards and with iAERO's price.
+On [app.iaero.finance](https://app.iaero.finance), the displayed 7-day APY and APR measure observed voting rewards earned across all seven Aero chains over a rolling 7-day window relative to the window-end `iAERO` market value. Both protocol gross yield (over total iAERO supply) and xiAERO stakers' 80% net yield (over staked xiAERO) are shown alongside actual 7-day realised staking USDC receipts. Rates change from week to week with voting rewards and market prices.
 
 ## Common Issues
 

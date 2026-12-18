@@ -1,219 +1,90 @@
 # What is LIQ?
 
-## The Governance Token of iAERO
+> **Updated December 2026.** Since **12 November 2026**, LIQ staking pays rewards in **USDC** through `LIQStakingUSDC` (`0xb72e2d351ad60b97542227ccf58cf9846d1866d1`). If you staked in the previous LIQ staking contract (`0xb81efc6be6622Bf4086566210a6aD134cd0CDdA4`), manage your legacy rewards and withdrawal on the app's **Legacy** page ([app.iaero.finance/legacy](https://app.iaero.finance/legacy)).
 
-LIQ (Liquid) is the native governance and value accrual token of the iAERO protocol. It's designed to align long-term stakeholders with protocol success through voting rights and revenue sharing.
+## The Governance and Revenue-Sharing Token of iAERO
 
-## Token Purpose
+**LIQ** (Liquid) is the bonus, governance, and revenue-sharing token of the iAERO protocol (`0x7ee8964160126081cebC443a42482E95e393e6A8` on Base). It has a hard maximum supply of **100,000,000 LIQ**.
 
-### 1. Protocol Revenue Sharing
-LIQ stakers receive 8% of all protocol revenues (80% of the treasury's 10% share). This creates a direct value flow from protocol usage to LIQ holders.
+## What LIQ Does
 
-### 2. Governance Rights
-LIQ holders vote on critical protocol decisions:
-- Fee parameters
-- Treasury allocation
-- Strategic partnerships
-- Protocol upgrades
-- Voting strategy adjustments
+### 1. Protocol Revenue Sharing (Paid in USDC)
+LIQ stakers receive **8% of all protocol voting rewards** (80% of the 10% share sent to the LIQ Treasury Router). Each weekly harvest's LIQ share is sold for **USDC** by the LIQ RewardConverter (`0xa3181187893a54966e0d14ffbae63d7a16edd88a`) and streamed continuously over 3 days to `LIQStakingUSDC` stakers.
 
-### 3. Incentive Alignment
-Early participants receive higher LIQ emissions, rewarding early adoption and long-term commitment to the protocol.
+### 2. Governance and Long-Term Alignment
+LIQ aligns early depositors and long-term holders with protocol growth. Deposit emissions halve every 5,000,000 LIQ minted, rewarding earlier depositors with higher LIQ bonuses.
 
 ## How to Earn LIQ
 
-### Primary Distribution: Mining Rewards
-When you deposit AERO into iAERO, you receive LIQ tokens as a bonus:
-- **Starting Rate**: 1 LIQ per 1 iAERO minted
-- **Halving Schedule**: Rate cuts in half every 5M LIQ minted
-- **Treasury Share**: the treasury receives an extra 20% of the LIQ you receive. It does not come out of your share.
-- **Current Rate**: the rate has halved once. As of 11 November 2026 it is 0.5 LIQ per iAERO.
+### Deposit Mining Rewards
+When you deposit AERO or an Aero stake via [AeroStakeDeposit v2](guides/deposit-aero.md) (`0xc9B2D05873a3c49a4142a04a2DCBda81aCC2570D`), you receive LIQ on top of your iAERO:
+- **Starting rate:** 1.0 LIQ per 1 iAERO minted
+- **Halving schedule:** emission rate halves every 5,000,000 LIQ minted (continuing PermalockVault V5's counter)
+- **Treasury share:** the treasury receives an extra 20% of the LIQ minted to you (not deducted from your bonus)
+- **Current rate (18 December 2026):** **0.5 LIQ per iAERO** minted
 
-**Example Deposit (at the 1:1 starting rate):**
+**Example deposit at the 0.5 rate:**
 - Deposit: 1,000 AERO
-- Receive: 950 iAERO (after 5% fee)
-- Bonus to you: 950 LIQ
-- Treasury: an extra 190 LIQ
+- You receive: **950 iAERO** (after 5% protocol fee) + **475 LIQ**
+- Treasury receives: 50 iAERO + 95 LIQ
 
-At the current 0.5 rate, the same deposit gives you 475 LIQ (and the treasury 95 LIQ).
+### Buy on the Market
+- **Aero DEX (Base):** LIQ/USDC pool `0xE4553d8d7284192ab84346A9C9FFdb69dCE30C71` on [app.aero.xyz](https://app.aero.xyz/swap)
+- **Aggregators:** 0x / Matcha, 1inch, and other Base DEX aggregators
 
-### Liquidity Provision Incentives (Coming Soon)
+## Staking LIQ for USDC (`LIQStakingUSDC`)
 
-iAERO/AERO Pool Rewards Program
-We're launching a dedicated incentive program for iAERO/AERO liquidity providers to ensure deep, stable liquidity.
-Dual Reward Structure:
+1. Open [app.iaero.finance/liq](https://app.iaero.finance/liq), connect your wallet, and switch to Base.
+2. Enter the amount of LIQ to stake and press **Review LIQ stake**.
+3. Approve the exact LIQ amount in your wallet (first time or when raising allowance), then confirm the stake transaction.
 
-LIQ Emissions: Direct LIQ rewards for LP stakers (separate from deposit emissions)
-Trading Fee Boost: Protocol-funded bribes to the iAERO/AERO gauge
+### Key Staking Rules
+- **Reward token:** **USDC**, streamed over **3 days** after each converter push.
+- **7-day lock (`LOCK_PERIOD` = 604,800 seconds):** every new LIQ deposit starts or resets a 7-day lock on your entire staked LIQ position. Partial withdrawals after unlock keep the unlocked state.
+- **Claim anytime:** you can claim earned USDC at any time — **including while your LIQ is locked** and **after a full LIQ withdrawal**. Claiming USDC never withdraws your LIQ or extends its lock.
+- **Separate exit path:** once your lock expires, LIQ principal withdrawal is independent of USDC claim availability and remains open even if new stakes are paused.
+- **No protocol staking fee:** there is no fee to stake, claim USDC, or withdraw unlocked LIQ.
 
-How It Works:
+### Moving from Legacy LIQ Staking
+The previous `LIQ Staking Distributor` (`0xb81efc6be6622Bf4086566210a6aD134cd0CDdA4`) paid original mixed reward tokens and stopped receiving new harvests at the 12 November 2026 cutover. To migrate:
+1. Open **Legacy** ([app.iaero.finance/legacy](https://app.iaero.finance/legacy)) → **Open legacy LIQ**.
+2. **Check and claim retired-token and pending original rewards before changing or fully withdrawing your old LIQ stake** (a full withdrawal in the legacy contract can remove access to certain pending retired-token rewards).
+3. Withdraw your unlocked legacy LIQ, then stake it in the active USDC pool on [app.iaero.finance/liq](https://app.iaero.finance/liq).
 
-Add liquidity to iAERO/AERO pool on Aerodrome
-Stake your LP tokens in our incentive contract
-Earn LIQ rewards on top of normal trading fees
-Protocol votes for its own pool, directing emissions
+## LIQ Supply and Halving Schedule
 
-Planned Incentive Rates:
+- **Maximum supply:** `100,000,000 LIQ` (hard cap, ERC-20 with Permit, burnable by holders)
+- **Total supply minted (18 December 2026):** ~`33,853,942 LIQ` (including ~`14,047,273 LIQ` staked in `LIQStakingUSDC`)
+- **On-chain linear vesting (`LIQLinearVester`):** `20,000,000 LIQ` across two immutable 3-year linear streams (`10,000,000 LIQ` Treasury + `10,000,000 LIQ` Team). See [Vesting Schedule](../tokenomics/vesting.md).
 
-Initial: 10,000 LIQ per week distributed pro-rata to LPs
-Decreases by 10% monthly to find sustainable equilibrium
-Minimum 1,000 LIQ per week floor
-
-Why This Matters:
-
-Better Pricing: Deeper liquidity = less slippage
-Peg Stability: More liquidity helps maintain iAERO/AERO ratio
-Additional Yield: Stack LP fees + AERO emissions + LIQ rewards
-Protocol Growth: Liquid markets attract more users
-
-Target Metrics:
-
-$5M+ TVL in iAERO/AERO pool
-<2% price impact on $100k swaps
-Daily volume >$500k
-
-Launch Timeline:
-4-6 weeks after protocol launch, once initial liquidity established
-This creates a sustainable liquidity flywheel where the protocol directly incentivizes its most important trading pair, ensuring users can always enter and exit positions efficiently.
-
-## LIQ Tokenomics
-
-### Supply Cap: 100 Million
-Total Supply: 100,000,000 LIQ
-├── Community Mining: 60,000,000 (40%)
-├── Treasury Vesting: 10,000,000 (10%)
-├── Team Vesting: 10,000,000 (10%)
-├── Investor Vesting: 20,000,000 (20%)
-└── Unallocated Reserve: 20,000,000 (20%)
-
-### Emission Schedule
-
-| LIQ Minted | Rate | Per iAERO | Estimated Time |
-|------------|------|-----------|----------------|
-| 0-5M | 1.0x | 1.000 | Months 0-3 |
-| 5-10M | 0.5x | 0.500 | Months 3-8 |
-| 10-15M | 0.25x | 0.250 | Months 8-18 |
-| 15-20M | 0.125x | 0.125 | Months 18-36 |
-| 20-25M | 0.0625x | 0.0625 | Years 3-5 |
-
-### Why Halvings Matter
-- **Decreasing Inflation**: Supply growth slows over time
-- **Early Advantage**: First movers get most LIQ per dollar
-- **Scarcity**: Later users compete for fewer tokens
-
-## Value Accrual Mechanisms
-
-### Direct Revenue Flow
-Protocol Fees (10% of all rewards)
-└→ TreasuryDistributor
-├→ 80% to LIQ stakers (8% of total)
-└→ 20% to Treasury ops (2% of total)
-
-### What LIQ Stakers Earn
-- AERO tokens
-- USDC from bribes
-- ETH from fees
-- Various protocol tokens
-- Any future protocol revenues
-
-### Staking LIQ
-1. Stake LIQ in dedicated staking contract
-2. Earn proportional share of revenues
-3. Claim rewards anytime
-4. Each new stake locks your staked LIQ for 7 days; staking more restarts the 7 days
-
-## Use Cases
-
-### For Investors
-- **Revenue Share**: Passive income from protocol fees
-- **Governance Power**: Influence protocol direction
-- **Speculation**: Benefit from protocol growth
-
-### For Protocols
-- **Meta-governance**: Control how iAERO votes
-- **Partnership Stakes**: Align with iAERO ecosystem
-- **Liquidity Mining**: Incentivize specific behaviors
-
-### For Users
-- **Bonus Rewards**: Extra tokens on top of iAERO
-- **Community Participation**: Vote on proposals
-- **Fee Reduction**: Potential future benefits for holders
+| Deposit Emissions Bracket | Multiplier | LIQ per iAERO |
+|---|---|---|
+| 0 – 5,000,000 LIQ | 1.0x | 1.000 |
+| 5,000,000 – 10,000,000 LIQ | 0.5x | 0.500 (current) |
+| 10,000,000 – 15,000,000 LIQ | 0.25x | 0.250 |
+| 15,000,000 – 20,000,000 LIQ | 0.125x | 0.125 |
+| 20,000,000 – 25,000,000 LIQ | 0.0625x | 0.0625 |
 
 ## LIQ vs iAERO
 
 | Aspect | iAERO | LIQ |
-|--------|-------|-----|
-| **Represents** | Staked AERO | Protocol ownership |
-| **Supply** | Uncapped | 100M max |
-| **Earning Method** | Deposit AERO | Deposit AERO or vest |
-| **Staking Rewards** | 80% of vote rewards | 8% of vote rewards |
-| **Primary Utility** | Liquidity + yield | Governance + yield |
-| **Price Correlation** | Tied to AERO | Independent |
+|---|---|---|
+| **Represents** | Liquid claim on permanently locked AERO rewards | Protocol bonus, governance, and fee-share token |
+| **Supply** | Minted 1:1 with AERO deposits (uncapped) | Hard cap of 100,000,000 |
+| **Revenue share** | 80% of protocol voting rewards (paid in USDC via xiAERO / aXiAERO) | 8% of protocol voting rewards (paid in USDC via LIQStakingUSDC) |
+| **Staking lock** | None (withdraw xiAERO / redeem aXiAERO anytime) | 7-day lock reset on each new LIQ deposit |
+| **Price driver** | Tied to AERO and voting yield | Protocol growth, fee share, and market demand |
 
-## Future Utility Expansion
+## Contracts (Base)
 
-### Planned Features
-- **Vote Boosting**: Lock LIQ for increased iAERO rewards
-- **Fee Discounts**: Reduced protocol fees for LIQ holders
-- **Exclusive Pools**: LIQ-gated investment opportunities
-- **Bribe Direction**: Vote on bribe allocation strategy
+| Contract | Address |
+|---|---|
+| LIQ token | `0x7ee8964160126081cebC443a42482E95e393e6A8` |
+| LIQStakingUSDC (active USDC staking) | `0xb72e2d351ad60b97542227ccf58cf9846d1866d1` |
+| LIQ RewardConverter (v4) | `0xa3181187893a54966e0d14ffbae63d7a16edd88a` |
+| LIQ Treasury Router (v4) | `0x172e7bf5e0890427bb3bde203f2c6ce143564a4f` |
+| LIQ SwapPolicy | `0xa25f83b92b85aa3b27e126db4ef3ae12b5814a5c` |
+| LIQ Linear Vester | `0xF1d25F4ee64988Afad0f1612cc3d540725F319Db` |
+| Legacy LIQ Staking Distributor (claims / withdrawals only) | `0xb81efc6be6622Bf4086566210a6aD134cd0CDdA4` |
 
-### Potential Developments
-- Cross-chain governance
-- Protocol-to-protocol negotiations
-- Revenue from additional products
-- Partnership revenue shares
-
-## Getting LIQ
-
-### Option 1: Earn Through Deposits
-1. Deposit AERO into iAERO vault
-2. Receive LIQ automatically
-3. Earlier deposits = more LIQ per AERO
-
-### Option 2: Buy on Market
-- **DEX**: Aero (LIQ/USDC pool `0xE4553d8d7284192ab84346A9C9FFdb69dCE30C71`)
-- **Aggregators**: Use Matcha, 1inch for best price
-- **OTC**: Large trades via Discord
-
-### Option 3: Liquidity Provision
-- Provide liquidity to iAERO or LIQ pairs
-- Earn trading fees + potential emissions
-- Risk of impermanent loss
-
-## Risks and Considerations
-
-### Token Risks
-- **Protocol Dependency**: Value tied to iAERO success
-- **Emission Pressure**: High early supply growth
-- **Liquidity Risk**: May have limited exit liquidity
-- **Regulatory**: Governance tokens face evolving regulations
-
-### Mitigation Strategies
-- Dollar-cost average during high emission periods
-- Stake to earn revenues while holding
-- Participate in governance for long-term value
-- Provide liquidity to deepen markets
-
-## FAQ
-
-**Q: Is LIQ required to use iAERO?**
-A: No, LIQ is a bonus token. You can use iAERO without holding LIQ.
-
-**Q: Can I stake both iAERO and LIQ?**
-A: Yes! Stake iAERO for 80% of rewards, LIQ for 8% of rewards.
-
-**Q: Will there be more LIQ after 100M?**
-A: No, 100M is the absolute maximum supply forever.
-
-**Q: What happens when emissions end?**
-A: LIQ becomes purely a revenue-sharing and governance token.
-
-**Q: Can LIQ be burned?**
-A: Yes, anyone can burn their LIQ tokens permanently.
-
-## Summary
-
-LIQ is your stake in the iAERO protocol's future. Early depositors receive the most LIQ, creating strong incentives for early adoption. With revenue sharing, governance rights, and a capped supply, LIQ captures value as the protocol grows.
-
-Whether you're here for the yields, the governance, or the upside potential, LIQ represents your seat at the table in the liquid staking revolution.
+See [LIQ Token Economics](../tokenomics/liq-token.md) and [Contract Addresses](../technical-documentation/contract-addresses.md) for full details.

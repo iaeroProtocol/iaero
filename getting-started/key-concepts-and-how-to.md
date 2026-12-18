@@ -10,8 +10,8 @@ iAERO pools deposits into permanent, protocol-managed Aero stakes and gives you 
 
 1. **Get iAERO.** Deposit AERO or an Aero stake (you get 95% as iAERO, plus a LIQ bonus), or buy iAERO on the market.
 2. **The AERO goes into iAERO's Aero stakes**, which are permanent locks on Aero, held by the AeroStakeVault. The protocol does not plan to unlock them.
-3. **The votes are automated**, for Aero pools on any of six chains: Base, Ethereum, Optimism, Arbitrum, Robinhood and Ink.
-4. **Rewards are harvested weekly.** 80% goes to stakers, paid in USDC.
+3. **The votes are automated**, for Aero pools across seven chains: **Base, Ethereum, Optimism, Arbitrum, Robinhood, Ink and Elysium**.
+4. **Rewards are harvested weekly.** 80% goes to iAERO stakers (paid in USDC) and 8% goes to LIQ stakers (also paid in USDC).
 5. **Stake your iAERO** as xiAERO (claim USDC) or aXiAERO (auto-compound).
 6. **Trade iAERO any time** if you need liquidity.
 
@@ -59,8 +59,8 @@ Enter the amount, press **Review stake** and confirm in your wallet. See [Stakin
 - The USDC is used to buy more iAERO, so each share is backed by more xiAERO over time
 
 ### LIQ: bonus and governance token
-- **Minted with each deposit**, at a rate that halves every 5,000,000 LIQ minted (0.5 LIQ per iAERO as of 11 November 2026)
-- **Stake LIQ** to share in the 8% of rewards that goes to LIQ stakers
+- **Minted with each deposit**, at a rate that halves every 5,000,000 LIQ minted (0.5 LIQ per iAERO as of 18 December 2026)
+- **Stake LIQ** on the **LIQ** page (`LIQStakingUSDC`, 7-day lock per new deposit) to earn **USDC** from the 8% of protocol rewards that goes to LIQ stakers
 - **Supply:** capped at 100,000,000 LIQ
 
 ## Rewards Explained
@@ -73,14 +73,14 @@ iAERO's votes earn the trading fees and incentives that Aero pays to voters, on 
 ```
 Weekly rewards
 ├── 80% → iAERO stakers, converted to USDC (xiAERO and aXiAERO)
-├── 10% → TreasuryDistributor
-│         ├── 80% of this (8% of the total) → LIQ stakers
+├── 10% → LIQ Treasury Router (v4)
+│         ├── 80% of this (8% of the total) → LIQ stakers, converted to USDC (LIQStakingUSDC)
 │         └── 20% of this (2% of the total) → treasury
 └── 10% → peg reserve
 ```
 
 ### Claiming
-- USDC streams to xiAERO holders over 3 days after each funding.
+- USDC streams to xiAERO and LIQStakingUSDC holders over 3 days after each funding.
 - Claim with **Claim USDC** at any time. There is no deadline and no fee.
 - aXiAERO holders do not claim: their USDC is compounded for them.
 
@@ -90,10 +90,11 @@ Weekly rewards
 No. Deposits are one-way. You can sell iAERO on the market at any time.
 
 **How often are rewards distributed?**
-The rewards are harvested once a week (Thursday, 00:01 UTC). The stakers' share is sold for USDC and streamed to xiAERO holders.
+The rewards are harvested once a week (Thursday, 00:01 UTC). Both the iAERO stakers' 80% share and the LIQ stakers' 8% share are sold for USDC and streamed over 3 days.
 
 **Is there a lock period for staking?**
-No. You can withdraw xiAERO for iAERO, or redeem aXiAERO, at any time.
+- **xiAERO / aXiAERO:** No lock and no cooldown — withdraw or redeem at any time.
+- **LIQ (`LIQStakingUSDC`):** Each new LIQ deposit starts or resets a **7-day lock** on your staked LIQ. Earned USDC remains claimable at any time, including while locked.
 
 **What happens to the voting power?**
 It is pooled in iAERO's stakes and voted by the protocol's keeper. See [Voting Strategy](../protocol/voting-strategy.md).
@@ -103,7 +104,7 @@ It is pooled in iAERO's stakes and voted by the protocol's keeper. See [Voting S
 - **Smart contract risk:** the protocol relies on smart contracts, some of them new. Published audit reports are listed under Technical Documentation.
 - **No redemption:** iAERO cannot be converted back to AERO.
 - **Price risk:** iAERO may trade below the value of the AERO behind it.
-- **Administration:** the protocol Safe, a 3-of-4 multisig, sets the voting limits and administers iAERO's contracts on Base, including the iAERO token and who may mint and burn it. It can also withdraw a stake from the vault. On Ethereum, Optimism, Arbitrum, Robinhood and Ink, rewards collect in iAERO's leaf reward vault, which is managed by the iAERO team, before they are sold and bridged to Base.
+- **Administration:** the protocol Safe, a 3-of-4 multisig, sets the voting limits and administers iAERO's contracts on Base, including the iAERO token and who may mint and burn it. It can also withdraw a stake from the vault. On Ethereum, Optimism, Arbitrum, Robinhood, Ink and Elysium, rewards collect in iAERO's leaf reward vault, which is managed by the iAERO team, before they are sold and bridged to Base.
 
 ## Next Steps
 

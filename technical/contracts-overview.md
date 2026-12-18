@@ -1,6 +1,6 @@
 # Smart Contracts Overview
 
-All contracts are on Base unless stated. Addresses are on [Contract Addresses](../technical-documentation/contract-addresses.md). Updated November 2026.
+All contracts are on Base unless stated. Addresses are on [Contract Addresses](../technical-documentation/contract-addresses.md). Updated December 2026.
 
 ## Tokens
 
@@ -90,12 +90,28 @@ All contracts are on Base unless stated. Addresses are on [Contract Addresses](.
 - `convert(swaps)`: keeper only; up to 32 swaps per call, each with an on-chain minimum from the token's price reference
 - `push`: send the USDC to xiAERO
 
-**Notes**: no raw-token payout to users; tokens that cannot be sold wait in the converter. Immediate (Safe): `setRetired(token, true)` (the harvester then sends the stakers' share of that token to the TreasuryDistributor), `setFrozen`, a tightening `setRule`, `setMinPushUSDC`, `pause`. After a 2-day queue: adding a keeper or funder, any other `setRule`, `setRequireOracle(false)`, un-retiring. `releaseRetired` sends retired tokens already held to the TreasuryDistributor 2 days after retirement.
+**Notes**: no raw-token payout to users; tokens that cannot be sold wait in the converter. Immediate (Safe): `setRetired(token, true)` (the harvester then sends the stakers' share of that token to its `treasuryDistributor`, today the LIQ Treasury Router), `setFrozen`, a tightening `setRule`, `setMinPushUSDC`, `pause`. After a 2-day queue: adding a keeper or funder, any other `setRule`, `setRequireOracle(false)`, un-retiring. `releaseRetired` sends retired tokens already held to the configured reserve/treasury destination 2 days after retirement.
 
 ### SwapPolicy, PairPriceOracle, AeroIAEROChainlinkFreshTwapFeed
 - **SwapPolicy**: the swap routes the converter and the compounding vault may call. New routes wait 2 days; removal is immediate.
 - **PairPriceOracle**: iAERO/USDC reference = iAERO/USD ÷ Chainlink USDC/USD.
 - **AeroIAEROChainlinkFreshTwapFeed**: iAERO/USD = 30-minute TWAP of the Aero iAERO/AERO CL pool × Chainlink AERO/USD.
+
+## LIQ Staking (USDC, since 12 November 2026)
+
+### LIQStakingUSDC
+**Purpose**: stake LIQ and earn USDC streamed over time
+
+**Key functions**:
+- `stake(amount)`: stake LIQ; every new deposit resets a 7-day lock (`LOCK_PERIOD` = 604,800 seconds) on the wallet's staked LIQ
+- `withdraw(amount)`, `withdrawTo(amount, receiver)`: withdraw LIQ once unlocked (separate from claiming USDC; withdrawals stay open even if new stakes are paused)
+- `getReward()`, `claim(receiver)`: claim earned USDC at any time, including while LIQ is locked or after a full withdrawal
+- `balanceOf`, `totalStaked`, `unlockTime`, `earned`, `rewardRate`, `periodFinish`, `rewardsDuration`: views (each funding streams over 3 days)
+
+### LIQ Treasury Router (v4), LIQ RewardConverter (v4) and LIQ SwapPolicy
+- **LIQ Treasury Router (v4)**: the active `treasuryDistributor` on the RewardsHarvester; splits the 10% share 80% to the LIQ RewardConverter (8% of total harvest) and 20% to the treasury (2% of total harvest).
+- **LIQ RewardConverter (v4)**: receives the LIQ stakers' reward tokens from the router, sells them for USDC through routes approved in **LIQ SwapPolicy** (such as the Aero Metarouter), and funds `LIQStakingUSDC`'s 3-day USDC stream.
+- All four contracts are owned by the protocol Safe and have no upgrade mechanism.
 
 ## Rewards
 
@@ -103,22 +119,15 @@ All contracts are on Base unless stated. Addresses are on [Contract Addresses](.
 **Purpose**: collect each week's rewards and split them
 
 **Distribution** (fixed: `PROTOCOL_BASE_BPS` = 1,000, `PEG_ACTION_BPS` = 1,000):
-- 80% → stakers (`stakingDistributor` = the RewardConverter)
-- 10% → TreasuryDistributor
+- 80% → iAERO stakers (`stakingDistributor` = the xiAERO RewardConverter)
+- 10% → LIQ Treasury Router (`treasuryDistributor`, which splits 80% to the LIQ RewardConverter and 20% to the treasury)
 - 10% → peg reserve
 
 The percentages are constants. The destinations are not: the Safe can change them at once with `setStakingDistributor`, `setTreasuryDistributor` and `setPegDefender`, and can move tokens held by the harvester with `rescueTokens`.
 
-### TreasuryDistributor
-**Purpose**: split the treasury's share between LIQ stakers and operations
-
-**Split** (of the 10% it receives; `LIQ_SHARE_BPS` = 8,000, `TREASURY_KEEP_BPS` = 2,000):
-- 80% → LIQ stakers (8% of total)
-- 20% → treasury (2% of total)
-
 ### AeroRewardForwarder v2 and AeroLeafRewardVault
 - **AeroRewardForwarder v2**: #1584's reward address on Base; claims and forwards to the RewardsHarvester.
-- **AeroLeafRewardVault**: #1584's reward address on Ethereum, Optimism, Arbitrum, Robinhood and Ink (same address on each); the rewards are sold and the proceeds delivered to the RewardsHarvester on Base in USDC.
+- **AeroLeafRewardVault**: #1584's reward address on Ethereum, Optimism, Arbitrum, Robinhood, Ink and Elysium (same address on each); the rewards are sold and the proceeds delivered to the RewardsHarvester on Base in USDC.
 
 ## Contract Interactions
 
@@ -126,7 +135,7 @@ The percentages are constants. The destinations are not: the Safe can change the
 User ── AERO or stake ──► AeroStakeDeposit v2 ── stake ──► AeroStakeVault (#1584 + deposited stakes)
  ▲                               │                               │ votes (keeper, within the Safe's limits)
  └──────── iAERO + LIQ ──────────┘                               ▼
-                                                      Aero Voter (Base + 5 other chains)
+                                                      Aero Voter (Base + 6 other chains)
                                                                  │ rewards
                          AeroRewardForwarder v2 (Base) / AeroLeafRewardVault (other chains)
                                                                  ▼
@@ -134,11 +143,14 @@ User ── AERO or stake ──► AeroStakeDeposit v2 ── stake ──► A
                     ┌────────────────────────────────────────────┼──────────────────────────┐
                    80%                                          10%                        10%
                     ▼                                            ▼                          ▼
-             RewardConverter                             TreasuryDistributor           Peg reserve
+          xiAERO RewardConverter                        LIQ Treasury Router            Peg reserve
                     │ USDC                               80% │           │ 20%
                     ▼                                        ▼           ▼
-  User ──► StakedIAERO (xiAERO) ◄── wrap ── CompoundingVault    LIQ Staking     Treasury
-           (stake iAERO)                    (aXiAERO)            Distributor
+  User ──► StakedIAERO (xiAERO) ◄── wrap ── CompoundingVault  LIQ Converter   Treasury
+           (stake iAERO)                    (aXiAERO)              │ USDC
+                                                                   ▼
+                                                             LIQStakingUSDC
+                                                              (stake LIQ)
 ```
 
 ## Legacy Contracts
@@ -147,3 +159,4 @@ User ── AERO or stake ──► AeroStakeDeposit v2 ── stake ──► A
 - **VotingManager**: voted V5's veNFT on Aerodrome. Retired.
 - **EpochStakingDistributor and stiAERO**: the previous iAERO staking, with rewards per token and weekly epoch. No new funding after the 5 November 2026 harvest. Withdrawals and claims of funded rewards are intended to stay open; the distributor is owned by the Safe, and its `unstake`, `exit` and claim functions stop while it is paused.
 - **iAERO Auto-USDC Vault**: deposited into the previous staking and paid USDC one week late. Its final week was processed by the 12 November 2026 harvest.
+- **Legacy LIQ Staking Distributor and TreasuryDistributor**: the previous LIQ staking system, which paid out original reward tokens rather than USDC. Replaced by LIQStakingUSDC on 12 November 2026; legacy claims and unlocked withdrawals remain on the app's Legacy page.

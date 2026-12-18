@@ -2,7 +2,7 @@
 
 iAERO is a liquid staking token for Aero, the exchange on Base that replaced Aerodrome Finance. iAERO is minted when AERO is deposited into iAERO's Aero stakes, which are permanent locks on Aero. iAERO cannot be redeemed for that AERO.
 
-> **Updated November 2026.** iAERO's main Aero stake, #1584, is held by the AeroStakeVault and voted automatically. Staking iAERO now gives you [xiAERO](what-is-xiaero.md) or [aXiAERO](what-is-axiaero.md). See [Aero Migration (22 Oct 2026)](aero-migration.md) for the history.
+> **Updated December 2026.** iAERO's main Aero stake, #1584, is held by the AeroStakeVault and voted automatically across seven Aero chains (Base, Ethereum, Optimism, Arbitrum, Robinhood, Ink and Elysium). Staking iAERO gives you [xiAERO](what-is-xiaero.md) or [aXiAERO](what-is-axiaero.md), and staking [LIQ](what-is-liq.md) also pays streamed USDC. See [Aero Migration (22 Oct 2026)](aero-migration.md) for the history.
 
 ## The Problem
 
@@ -28,8 +28,8 @@ iAERO removes that choice:
 - **LIQ**: iAERO's bonus and governance token, minted with each deposit on a halving schedule. See [What is LIQ?](what-is-liq.md).
 - **AeroStakeVault**: holds iAERO's Aero stakes, including the main stake **#1584**, and lets the keeper vote them only inside limits set by the protocol Safe. See [Vault System](../protocol/vault-system.md).
 - **AeroStakeDeposit v2**: the deposit contract. Send it AERO or an Aero stake; it locks the AERO permanently in the vault and mints your iAERO and LIQ.
-- **RewardsHarvester**: claims the rewards every week and splits them: 80% to stakers, 10% to the TreasuryDistributor, 10% to the peg reserve.
-- **RewardConverter**: sells the stakers' share for USDC and funds xiAERO.
+- **RewardsHarvester**: claims the rewards every week and splits them: 80% to iAERO stakers, 10% to the LIQ Treasury Router (80% to LIQ stakers, 20% to the treasury), and 10% to the peg reserve.
+- **RewardConverters**: sell the iAERO stakers' share and LIQ stakers' share for USDC and fund the xiAERO and LIQStakingUSDC streams.
 - **xiAERO and aXiAERO**: the two ways to stake iAERO. See [What is xiAERO?](what-is-xiaero.md) and [What is aXiAERO?](what-is-axiaero.md).
 - **PermalockVault V5 (legacy)**: managed iAERO's veAERO on Aerodrome until the Aero migration. It is retired.
 

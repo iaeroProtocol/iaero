@@ -1,6 +1,6 @@
 # iAERO: Aligned with Aerodrome's Vision Through Superior Value Distribution
 
-> **Updated November 2026.** Aero replaced Aerodrome on Base on 22 October 2026, and iAERO's veAERO became the permanent Aero stake #1584 (see [Aero Migration](aero-migration.md)). The revenue split below is unchanged. iAERO stakers are now paid in USDC through [xiAERO](what-is-xiaero.md); stiAERO is legacy.
+> **Updated December 2026.** Aero replaced Aerodrome on Base on 22 October 2026, and iAERO's veAERO became the permanent Aero stake #1584, now voted across seven Aero chains (see [Aero Migration](aero-migration.md)). The revenue split below is unchanged. Both iAERO stakers ([xiAERO](what-is-xiaero.md) / [aXiAERO](what-is-axiaero.md)) and [LIQ stakers](what-is-liq.md) (`LIQStakingUSDC`) are paid in USDC; stiAERO and the old LIQ distributor are legacy.
 
 ## The 98% Revenue Commitment to veAERO Holders
 

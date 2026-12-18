@@ -1,6 +1,6 @@
 # Vault System Architecture
 
-> **Updated November 2026.** Since 5 November 2026 iAERO's Aero stakes are held by the **AeroStakeVault**, and deposits go through **AeroStakeDeposit v2**. PermalockVault V5, which managed iAERO's veAERO on Aerodrome, is retired: see [Legacy: PermalockVault V5](#legacy-permalockvault-v5) at the end of this page.
+> **Updated December 2026.** Since 5 November 2026 iAERO's Aero stakes are held by the **AeroStakeVault**, and deposits go through **AeroStakeDeposit v2**. PermalockVault V5, which managed iAERO's veAERO on Aerodrome, is retired: see [Legacy: PermalockVault V5](#legacy-permalockvault-v5) at the end of this page.
 
 ## Overview
 
@@ -9,9 +9,9 @@ Two contracts on Base hold and grow iAERO's AERO:
 - **AeroStakeVault** (`0xA21cA21973681bB68A42B8387E86cA7c144D2de2`) holds iAERO's Aero stakes and lets them be voted, but only inside limits the protocol Safe sets.
 - **AeroStakeDeposit v2** (`0xc9B2D05873a3c49a4142a04a2DCBda81aCC2570D`) takes deposits of AERO or Aero stakes, sends them into the vault, and mints iAERO and LIQ.
 
-The vault holds:
-- **#1584**, iAERO's main stake: a permanent Aero stake of 4,853,405.56 AERO as of 11 November 2026. It moved into the vault from the protocol Safe on 5 November 2026.
-- **Stakes deposited by users** through AeroStakeDeposit v2. Each one is permanent.
+As of 18 December 2026, the vault holds **13 permanent stakes totaling 4,869,807.83 AERO**:
+- **#1584**, iAERO's main stake: a permanent Aero stake of 4,853,405.56 AERO. It moved into the vault from the protocol Safe on 5 November 2026.
+- **12 stakes deposited by users** through AeroStakeDeposit v2 (16,402.27 AERO combined). Each one is permanent.
 
 ## AeroStakeVault
 
@@ -30,23 +30,23 @@ The vault also has a delayed recovery path, meant for a lost Safe: its two desig
 ### What protects the stakes
 
 - **The keeper cannot move stakes.** A stake can only leave the vault to the vault's Safe address, today the protocol Safe.
-- **Rewards can only be claimed to fixed addresses**, one per chain, set by the Safe. On Base that address is the AeroRewardForwarder v2, which passes everything to the RewardsHarvester, so the keeper cannot choose where Base rewards go. On Ethereum, Optimism, Arbitrum, Robinhood and Ink, rewards collect in iAERO's leaf reward vault, which is managed by the iAERO team, before they are sold and bridged to Base.
+- **Rewards can only be claimed to fixed addresses**, one per chain, set by the Safe. On Base that address is the AeroRewardForwarder v2, which passes everything to the RewardsHarvester, so the keeper cannot choose where Base rewards go. On Ethereum, Optimism, Arbitrum, Robinhood, Ink and Elysium, rewards collect in iAERO's leaf reward vault, which is managed by the iAERO team, before they are sold and bridged to Base.
 - **No upgrades.** The vault has no upgrade path and no generic call function.
 
 **What the Safe can do with a stake.** The stakes are permanent locks on Aero, and the protocol does not plan to unlock them. But the Safe can withdraw any stake from the vault immediately, for example to vote in Aero governance and send it back afterwards. A stake held by the Safe could also be transferred, or changed back to a normal (decaying) lock in Aero and, once that lock ends, withdrawn as AERO.
 
 ### Limits set on-chain by the Safe
 
-As of 11 November 2026:
+As of 18 December 2026:
 
 | Limit | Setting |
 |---|---|
-| Chains the stakes may vote on | Base, Ethereum, Optimism, Arbitrum, Robinhood, Ink |
+| Chains the stakes may vote on | Base, Ethereum, Optimism, Arbitrum, Robinhood, Ink, Elysium |
 | Share of a stake on any one chain | Anywhere from 0% to 100% on each allowed chain |
 | Cap per pool | None (100%) |
 | Base pools | Only live pools (an activated gauge with a non-zero emission cap) |
 | Reward address on Base | AeroRewardForwarder v2 (`0x5ceEF9c4D123c0D0b52311403A30cE115d973884`) |
-| Reward address on the other five chains | AeroLeafRewardVault (`0xC6bcDf0d212341B4d6fA6Dd94cEed6431E08985B`) |
+| Reward address on the other six chains | AeroLeafRewardVault (`0xC6bcDf0d212341B4d6fA6Dd94cEed6431E08985B`) |
 
 The Safe can tighten or loosen these limits. The keeper cannot. See [Voting Strategy](voting-strategy.md) for how the votes are chosen.
 

@@ -8,10 +8,10 @@ Depositing AERO adds it to iAERO's Aero stakes, which are permanent locks on Aer
 
 For each deposit:
 - **iAERO: 95% of the AERO you deposit.** The other 5% is minted as iAERO to the protocol treasury (the protocol fee).
-- **LIQ: a bonus on top**, at the current emission rate. The rate halves every 5,000,000 LIQ minted. As of 11 November 2026 it is **0.5 LIQ per iAERO** you receive.
+- **LIQ: a bonus on top**, at the current emission rate. The rate halves every 5,000,000 LIQ minted. As of 18 December 2026 it is **0.5 LIQ per iAERO** you receive.
 - The treasury also receives LIQ equal to 20% of yours. This is extra: it does not come out of your share.
 
-**Example (11 November 2026 rates):** deposit 1,000 AERO → you receive **950 iAERO** and **475 LIQ**. The treasury receives 50 iAERO and 95 LIQ.
+**Example (18 December 2026 rates):** deposit 1,000 AERO → you receive **950 iAERO** and **475 LIQ**. The treasury receives 50 iAERO and 95 LIQ.
 
 The app reads the live rate from the contract and shows exactly what you will receive before you confirm.
 

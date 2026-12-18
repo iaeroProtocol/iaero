@@ -26,11 +26,11 @@ Use at your own risk, start with small amounts, and remember: alpha software gon
 
 ## Core Features
 
-🔍 **Smart Wallet Scanning** - Automatically finds all your ERC-20 tokens across 9 chains
+🔍 **Smart Wallet Scanning** - Automatically discovers ERC-20 balances across 9 chains via server-guarded Alchemy and multi-source fallbacks
 
 💰 **Batch Swaps** - Swap 10, 20, or 50 tokens in ONE transaction
 
-🎯 **Best Rates** - Routes through 100+ DEXs via 0x aggregator
+🎯 **Best Rates** - Routes through 100+ DEXs via the 0x aggregator, with direct Aero Metarouter routing on Base for Aero-liquid tokens (including tokenised stock tokens)
 
 🛡️ **Spam Filtering** - Automatically hides scam tokens and honeypots
 
@@ -309,14 +309,14 @@ Stop leaving money scattered across your wallet. Let the robots do the cleanup.
 
 ## Links
 
-- 🚀 [Launch Token Sweeper](https://sweeper.iaero.io)
-- 🏠 [iAERO Protocol](https://iaero.io)
-- 💬 [Discord](https://discord.gg/iaero)
-- 🐦 [Twitter](https://twitter.com/iaaboratory)
-- 📖 [GitHub](https://github.com/iaeroProtocol)
+- 🚀 [Launch Token Sweeper](https://sweeper.iaero.finance)
+- 🏠 [iAERO App](https://app.iaero.finance)
+- 💬 [Discord](https://discord.gg/YypP6DG3)
+- 🐦 [X (@iaeroProtocol)](https://x.com/iaeroProtocol)
+- 📖 [GitHub](https://github.com/iaeroProtocol/iaero-sweeper)
 
 ---
 
-*Built with ❤️ by [iAERO Protocol](https://iaero.io)*
+*Built by [iAERO Protocol](https://app.iaero.finance)*
 
-*Disclaimer: Token Sweeper is provided as-is. Always verify transactions before signing. Not financial advice. Past sweeping performance does not guarantee future dust accumulation. Please sweep responsibly.*
+*Disclaimer: Token Sweeper is provided as-is. Always verify transactions before signing. Not financial advice. Please sweep responsibly.*

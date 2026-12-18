@@ -21,7 +21,7 @@ In the app this is the **Auto-compound** option on **Stake & claim**.
 
 No new shares are created when the vault compounds. Each share is simply backed by more xiAERO than before.
 
-**Today.** The vault compounded for the first time on 12 November 2026, after the first funding of the stream. Since then 1 aXiAERO redeems for slightly more than 1 xiAERO, and the gap grows with each compound.
+**Today.** The vault compounded for the first time on 12 November 2026, after the first funding of the stream. As of 18 December 2026, 1 aXiAERO redeems for approximately **1.0299 xiAERO**, and that ratio grows with each compound. Check the live app preview or `previewRedeem` on-chain for the exact current rate.
 
 **The reference price** is the 30-minute average price of iAERO in AERO on the Aero iAERO/AERO concentrated-liquidity pool, multiplied by Chainlink's AERO/USD price, and divided by Chainlink's USDC/USD price. If the reference is unavailable or out of date, compounding cannot run until it recovers. Redeeming never uses the price.
 

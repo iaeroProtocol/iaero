@@ -26,7 +26,7 @@ iAERO staking moved to a new system in November 2026. If you staked iAERO before
 1. Go to [app.iaero.finance](https://app.iaero.finance) and connect your wallet.
 2. Press **Visit Legacy** in the banner "Looking for your old staking rewards?". You can also use **Legacy staking & rewards** at the bottom of any page.
 
-The Legacy page has three cards: **Find & claim old rewards**, **Withdraw your old stake** and **Manage your old AutoVault**.
+The Legacy page has four cards: **Find & claim old rewards**, **Withdraw your old stake**, **Manage your old AutoVault**, and **Manage your legacy LIQ**.
 
 ## Step 2 (optional): claim your old rewards
 
@@ -56,7 +56,15 @@ Your stiAERO is burned and the same amount of iAERO comes back to your wallet.
 
 Claiming is separate from withdrawing: USDC for processed weeks, including the final week, can be claimed after you withdraw your shares.
 
-## Step 5: stake in the new pool
+## Step 5: move legacy LIQ staking (if applicable)
+
+Since 12 November 2026, active LIQ staking pays streamed **USDC** via `LIQStakingUSDC` (`0xb72e2d351ad60b97542227ccf58cf9846d1866d1`). The previous `LIQ Staking Distributor` (`0xb81efc6be6622Bf4086566210a6aD134cd0CDdA4`) no longer receives new harvests.
+
+1. On the Legacy page ([app.iaero.finance/legacy](https://app.iaero.finance/legacy)), press **Open legacy LIQ**.
+2. **Check and claim retired-token and pending original rewards before changing or withdrawing your old LIQ stake.** Unlike stiAERO, a full withdrawal in the legacy LIQ contract can remove access to certain pending retired-token rewards.
+3. Once your legacy LIQ lock has ended, withdraw your LIQ and restake it on [app.iaero.finance/liq](https://app.iaero.finance/liq) (each new deposit in `LIQStakingUSDC` resets a 7-day lock; USDC rewards remain claimable anytime).
+
+## Step 6: stake iAERO in the new pool
 
 1. Press **Go to new staking** (or open **Stake & claim**).
 2. Choose how you want to earn:
@@ -64,7 +72,7 @@ Claiming is separate from withdrawing: USDC for processed weeks, including the f
    - **Auto-compound** gives you [aXiAERO](../what-is-axiaero.md). Your USDC is turned into more staked iAERO for you. Joining may need a small amount of USDC.
 3. Enter the amount, press **Review stake**, and confirm in your wallet.
 
-Withdrawing alone does not move your stake. You only earn again once Step 5 is done. Rewards streamed before you stake are not backdated.
+Withdrawing alone does not move your stake. You only earn again once Step 6 (or restaking LIQ in Step 5) is done. Rewards streamed before you stake are not backdated.
 
 ## Questions
 
@@ -87,5 +95,6 @@ Don't. The app no longer offers it, and nothing new is paid there.
 | stiAERO (old staking receipt) | `0x72C135B8eEBC57A3823f0920233e1A90FF4D683D` |
 | EpochStakingDistributor (old staking) | `0x781A80fA817b5a146C440F03EF8643f4aca6588A` |
 | Auto-USDC Vault | `0xFE5c929677D97723dc822C86c93c7e2D1B59c774` |
+| Legacy LIQ Staking Distributor | `0xb81efc6be6622Bf4086566210a6aD134cd0CDdA4` |
 
 See also [What is stiAERO? (legacy)](../what-is-stiaero.md) and [Auto-USDC Vault (legacy)](../auto-usdc-vault.md).

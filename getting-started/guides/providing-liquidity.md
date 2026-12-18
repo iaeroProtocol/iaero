@@ -9,7 +9,6 @@ Adding liquidity to the iAERO/AERO pool:
 - Earns additional AERO emissions (if gauged)
 - Helps maintain iAERO peg to AERO
 - Supports protocol growth
-- earns LIQ community emissions
 
 ## Understanding the Pool
 
@@ -124,7 +123,7 @@ Impermanent loss occurs when token prices diverge from deposit ratio.
 ## Risk Management
 
 ### Risks to Consider
-- **Smart Contract Risk**: Unaudited protocols
+- **Smart Contract Risk**: Smart contracts can have bugs even after audits (see Technical Documentation for published audit reports)
 - **IL Risk**: Price divergence between tokens
 - **Liquidity Risk**: May face slippage on large withdrawals
 - **Opportunity Cost**: Could earn more just staking iAERO

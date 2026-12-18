@@ -1,6 +1,6 @@
 # Contract Addresses — Base Mainnet
 
-All addresses are on Base unless a section says otherwise. Updated 11 November 2026.
+All addresses are on Base unless a section says otherwise. Updated 18 December 2026.
 
 ## Core Tokens
 - **iAERO**  
@@ -41,6 +41,20 @@ All addresses are on Base unless a section says otherwise. Updated 11 November 2
   `0x65B65Def72080EBc82b999D91437f6e083504e23`
 
 
+## LIQ Staking (USDC, since 12 November 2026)
+- **LIQStakingUSDC**: stake LIQ (7-day lock per deposit), earn streamed USDC  
+  `0xb72e2d351ad60b97542227ccf58cf9846d1866d1`
+
+- **LIQ RewardConverter (v4)**: receives the LIQ stakers' share from the LIQ Treasury Router, sells reward tokens for USDC and funds LIQStakingUSDC  
+  `0xa3181187893a54966e0d14ffbae63d7a16edd88a`
+
+- **LIQ Treasury Router (v4)**: active `treasuryDistributor` on the RewardsHarvester; splits its 10% harvest share 80% to the LIQ RewardConverter (8% of total) and 20% to the treasury (2% of total)  
+  `0x172e7bf5e0890427bb3bde203f2c6ce143564a4f`
+
+- **LIQ SwapPolicy**: approved swap routes for the LIQ RewardConverter  
+  `0xa25f83b92b85aa3b27e126db4ef3ae12b5814a5c`
+
+
 ## Aero Stake and Deposits
 - **AeroStakeVault**: holds iAERO's permanent Aero stake #1584 and stakes deposited by users; votes them within limits set by the Safe  
   `0xA21cA21973681bB68A42B8387E86cA7c144D2de2`
@@ -52,25 +66,19 @@ All addresses are on Base unless a section says otherwise. Updated 11 November 2
 
 
 ## Rewards
-- **RewardsHarvester**: weekly harvest and split (80% stakers / 10% TreasuryDistributor / 10% peg reserve)  
+- **RewardsHarvester**: weekly harvest and split (80% xiAERO RewardConverter / 10% LIQ Treasury Router / 10% peg reserve)  
   `0x77f90d2dDB15Ffe28fa322aDA351d11da3B8bFe5`
 
 - **AeroRewardForwarder v2**: claims #1584's Base rewards and forwards them to the RewardsHarvester  
   `0x5ceEF9c4D123c0D0b52311403A30cE115d973884`
 
-- **AeroLeafRewardVault**: receives #1584's rewards on each other chain; they are sold and sent back to the RewardsHarvester on Base. Same address on Ethereum, Optimism, Arbitrum, Robinhood and Ink. Managed by the iAERO team  
+- **AeroLeafRewardVault**: receives #1584's rewards on each other chain; they are sold and sent back to the RewardsHarvester on Base. Same address on Ethereum, Optimism, Arbitrum, Robinhood, Ink and Elysium. Managed by the iAERO team  
   `0xC6bcDf0d212341B4d6fA6Dd94cEed6431E08985B`
 
-- **TreasuryDistributor**: splits its share 80% to LIQ stakers and 20% to the treasury  
-  `0xD36b84EeFd1F481a737595C8212c43A9cD76C8e0`
-
-- **LIQ Staking Distributor**  
-  `0xb81efc6be6622Bf4086566210a6aD134cd0CDdA4`
-
-- **LIQ Linear Vester**  
+- **LIQ Linear Vester** (holds the two 10M LIQ linear vesting streams for Treasury and Team)  
   `0xF1d25F4ee64988Afad0f1612cc3d540725F319Db`
 
-- **RewardsSwapper**  
+- **RewardsSwapper (Base)** (for other chains, see [Token Sweeper](../getting-started/token-sweeper.md#contract-addresses))  
   `0x25f11f947309df89bf4d36da5d9a9fb5f1e186c1`
 
 ## Aero Integrations (since 22 Oct 2026)
@@ -125,6 +133,18 @@ The intent is that holders can still withdraw and claim rewards already funded. 
 
 - **Auto-USDC Vault** (final reward week processed by the 12 November 2026 harvest)  
   `0xFE5c929677D97723dc822C86c93c7e2D1B59c774`
+
+### Previous LIQ staking (no new rewards after the 12 November 2026 cutover)
+Existing holders can still claim remaining original-token rewards and withdraw unlocked LIQ on the app's Legacy page. Check retired-token rewards before changing or fully withdrawing a legacy LIQ stake.
+
+- **Legacy LIQ Staking Distributor** (paid original reward tokens)  
+  `0xb81efc6be6622Bf4086566210a6aD134cd0CDdA4`
+
+- **Legacy TreasuryDistributor** (fed the legacy LIQ Staking Distributor)  
+  `0xD36b84EeFd1F481a737595C8212c43A9cD76C8e0`
+
+- **Retired LIQ v3 Converter and Router** (replaced by v4 on 12 November 2026)  
+  `0x0ae00b90d82e235834e687b8e1b25ced9c963414` (converter) · `0x3276f8f45369a5f61d3b962e1caad2afe069f2ab` (router)
 
 ### Retired since the Aero migration
 - **AeroRewardForwarder v1** (Base only; #1584's Base forwarder until #1584 moved into the AeroStakeVault on 5 November 2026. On the other chains this address is the AeroLeafRewardVault)  

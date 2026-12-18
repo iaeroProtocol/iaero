@@ -6,9 +6,9 @@
 
 You can turn an Aero stake you already own into liquid iAERO. Your whole stake moves into iAERO's AeroStakeVault and becomes permanent. You receive iAERO and a LIQ bonus, worked out on the stake's full amount, exactly as for an [AERO deposit](deposit-aero.md):
 - **iAERO: 95%** of the AERO in the stake (5% is the protocol fee, minted as iAERO to the treasury);
-- **LIQ: a bonus** at the current emission rate (0.5 LIQ per iAERO received, as of 11 November 2026).
+- **LIQ: a bonus** at the current emission rate (0.5 LIQ per iAERO received, as of 18 December 2026).
 
-**Example:** a stake holding 10,000 AERO → 9,500 iAERO and, at the 11 November 2026 rate, 4,750 LIQ.
+**Example:** a stake holding 10,000 AERO → 9,500 iAERO and, at the 18 December 2026 rate, 4,750 LIQ.
 
 ## Requirements
 
@@ -16,7 +16,7 @@ Your stake must:
 - **belong to the wallet you deposit from;**
 - **hold at least 5,000 AERO.** Smaller stakes are refused: add AERO to the stake in Aero, merge it with another of your stakes, or deposit the AERO directly instead;
 - **not have expired.** An expired stake cannot be made permanent. Withdraw its AERO in Aero, then [deposit the AERO](deposit-aero.md);
-- **only have votes on chains the iAERO vault can manage**: today Base, Ethereum, Optimism, Arbitrum, Robinhood and Ink. Remove votes on any other chain first, and wait for the AERO to return to Base;
+- **only have votes on chains the iAERO vault can manage**: Base, Ethereum, Optimism, Arbitrum, Robinhood, Ink and Elysium. Remove votes on any other chain first, and wait for the AERO to return to Base;
 - **have no operator set on Base.** An operator could claim the stake's rewards after you deposit. Remove it first.
 
 A stake that is not yet permanent is upgraded to permanent as part of the deposit.
