@@ -1,6 +1,9 @@
 # Contract Addresses — Base Mainnet
 
-All addresses are on Base unless a section says otherwise. Updated 18 December 2026.
+All addresses are on Base unless a section says otherwise. Updated 24 December 2026.
+
+- **Verified Solidity Source Code & Tests:** [`iaeroProtocol/iaero-contracts`](https://github.com/iaeroProtocol/iaero-contracts) (machine-readable manifest: [`deployments/mainnet.json`](https://github.com/iaeroProtocol/iaero-contracts/blob/main/deployments/mainnet.json))
+- **On-Chain Source Verification:** Every active and legacy contract listed below is publicly verified on [Sourcify](https://sourcify.dev) and bytecode-reproducible via `scripts/verify-bytecode.py`.
 
 ## Core Tokens
 - **iAERO**  

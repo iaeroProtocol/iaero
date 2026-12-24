@@ -42,6 +42,7 @@ iAERO is a liquid staking protocol for Aero, the exchange on Base that replaced 
 - [Key Concepts](getting-started/key-concepts-and-how-to.md)
 - [Voting Strategy](protocol/voting-strategy.md)
 - [Contract Addresses](technical-documentation/contract-addresses.md)
+- [Verified Smart Contracts (GitHub)](https://github.com/iaeroProtocol/iaero-contracts)
 
 ## Community
 

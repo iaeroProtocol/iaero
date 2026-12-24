@@ -1,6 +1,6 @@
 # Smart Contracts Overview
 
-All contracts are on Base unless stated. Addresses are on [Contract Addresses](../technical-documentation/contract-addresses.md). Updated December 2026.
+All contracts are on Base unless stated. Addresses are on [Contract Addresses](../technical-documentation/contract-addresses.md), and the full verified Solidity source code, test suites, and bytecode verification script are published in [`iaeroProtocol/iaero-contracts`](https://github.com/iaeroProtocol/iaero-contracts). Updated 24 December 2026.
 
 ## Tokens
 
